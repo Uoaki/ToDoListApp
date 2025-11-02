@@ -8,8 +8,6 @@
 import UIKit
 
 class ViewController: UIViewController {
-    
-    //　test
     @IBOutlet weak var inputContainerView: UIView!
     @IBOutlet weak var checkBox: UIButton!
     @IBOutlet weak var todoTextField: UITextField!

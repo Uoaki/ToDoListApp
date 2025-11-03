@@ -11,23 +11,35 @@ class ViewController: UIViewController {
     @IBOutlet weak var inputContainerView: UIView!
     @IBOutlet weak var checkBox: UIButton!
     @IBOutlet weak var todoTextField: UITextField!
+    @IBOutlet weak var addBtnTitle: UIButton!
     
     private var inputViewContainer: UIStackView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         inputContainerView.isHidden = true
+        setupAddBtn()
         setupCheckbox()
         setupTapGesture()
     }
 
-    @IBAction func addBtn(_ sender: UIButton) {
+    @IBAction func addBtnTapped(_ sender: UIButton) {
         inputContainerView.isHidden = false
         todoTextField.becomeFirstResponder()
     }
     
     @objc func checkBtn(_ sender: UIButton) {
         sender.isSelected.toggle()
+
+        if let todoText = todoTextField.text {
+            if sender.isSelected == true {
+                let attributeString: NSMutableAttributedString = NSMutableAttributedString(string: todoText)
+                    attributeString.addAttribute(NSAttributedString.Key.strikethroughStyle, value: 2, range: NSRange(location: 0, length: attributeString.length))
+                todoTextField.attributedText = attributeString
+            } else {
+                todoTextField.text = todoText
+            }
+        }
     }
     
     @objc private func handleTapOutside() {
@@ -38,10 +50,16 @@ class ViewController: UIViewController {
         }
     }
     
+    private func setupAddBtn() {
+        addBtnTitle.setImage(UIImage(systemName: "plus"), for: .normal)
+        addBtnTitle.setTitle("", for: .normal)
+    }
+    
     private func setupCheckbox() {
         let unchecked = UIImage(systemName: "square")
         let checked = UIImage(systemName: "checkmark.square")
         
+        checkBox.setTitle("", for: .normal)
         checkBox.setImage(unchecked, for: .normal)
         checkBox.setImage(checked, for: .selected)
         checkBox.addTarget(self, action: #selector(checkBtn(_:)), for: .touchUpInside)

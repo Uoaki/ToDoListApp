@@ -22,7 +22,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Button"/>
                                 <connections>
-                                    <action selector="addBtn:" destination="BYZ-38-t0r" eventType="touchUpInside" id="czd-GX-oZl"/>
+                                    <action selector="addBtnTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="czd-GX-oZl"/>
                                 </connections>
                             </button>
                             <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="QQv-4X-D0S">
@@ -49,6 +49,7 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <connections>
+                        <outlet property="addBtnTitle" destination="sdN-oQ-fQO" id="Gbf-dw-KaI"/>
                         <outlet property="checkBox" destination="VbJ-Mj-BlY" id="EIZ-1Q-bJV"/>
                         <outlet property="inputContainerView" destination="QQv-4X-D0S" id="xlX-Ci-RYa"/>
                         <outlet property="todoTextField" destination="yiA-eK-mqK" id="9tQ-qs-Bxq"/>
